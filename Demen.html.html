@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Bài học đường đời đầu tiên</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #8BC34A;
+            --background-color: #E8F5E9;
+            --card-color: #fff;
+            --text-color: #333;
+            --border-radius: 10px;
+            --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-color);
+            padding: 20px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        h1, h2 {
+            text-align: center;
+            color: var(--primary-color);
+        }
+        h1 { font-size: 2.5em; }
+        h2 { font-size: 1.8em; margin-top: 40px; }
+
+        /* Tóm tắt kiến thức */
+        .knowledge-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .knowledge-item {
+            background-color: #f1f8e9;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary-color);
+        }
+        .knowledge-item h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        .knowledge-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            margin-top: 10px;
+        }
+
+        /* Thẻ lật ôn tập */
+        .flip-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .flip-card {
+            background-color: transparent;
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .flip-card-front {
+            background-color: var(--secondary-color);
+            color: white;
+            font-size: 1.2em;
+        }
+        .flip-card-back {
+            background-color: var(--primary-color);
+            color: white;
+            transform: rotateY(180deg);
+            font-size: 1em;
+        }
+        .flip-card-back img {
+            max-height: 80px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+        }
+
+        /* Luyện tập */
+        #quiz-section {
+            background-color: #f1f8e9;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        #student-info-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        #quiz-container .question-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: var(--border-radius);
+            border: 1px solid #e0e0e0;
+        }
+        #quiz-container h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        #quiz-container .options label {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        #quiz-container .options label:hover {
+            background-color: #f1f8e9;
+        }
+        #quiz-container .options input[type="radio"] {
+            margin-right: 10px;
+        }
+        .correct { background-color: #c8e6c9 !important; border-color: var(--primary-color) !important; }
+        .wrong { background-color: #ffcdd2 !important; border-color: #e57373 !important; }
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e0f2f1;
+            border-left: 3px solid #009688;
+            font-style: italic;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+            font-weight: bold;
+            color: white;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 0 10px;
+        }
+        button:hover {
+            background-color: #388e3c;
+        }
+        #results-container p {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+        }
+        #results-container #send-email-btn {
+            background-color: #2196f3;
+        }
+        #results-container #send-email-btn:hover {
+            background-color: #1976d2;
+        }
+        #results-container #try-again-btn {
+            background-color: #f44336;
+        }
+        #results-container #try-again-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ôn tập: Bài học đường đời đầu tiên</h1>
+
+    <div class="summary-section">
+        <h2>1. Tóm tắt kiến thức</h2>
+        <div class="knowledge-summary">
+            <div class="knowledge-item">
+                <h3>Tác giả</h3>
+                <p><strong>Tô Hoài</strong> (1920–2014), tên thật Nguyễn Sen, nhà văn hiện đại Việt Nam, nổi tiếng với tác phẩm viết về thiếu nhi và thiên nhiên.</p>
+                <img src="https://via.placeholder.com/250x150?text=Chân+dung+Tô+Hoài" alt="Chân dung Tô Hoài">
+            </div>
+            <div class="knowledge-item">
+                <h3>Tác phẩm</h3>
+                <p>Đoạn trích trong **"Dế mèn phiêu lưu ký"** (1941), thuộc thể loại **truyện đồng thoại**.</p>
+                <img src="https://via.placeholder.com/250x150?text=Bìa+sách+Dế+mèn" alt="Bìa sách Dế mèn phiêu lưu ký">
+            </div>
+            <div class="knowledge-item">
+                <h3>Tóm tắt nội dung</h3>
+                <p>Dế Mèn trẻ, khỏe, kiêu căng. Trêu chị Cốc khiến Dế Choắt chết. Dế Mèn hối hận và rút ra bài học sâu sắc.</p>
+                <img src="https://via.placeholder.com/250x150?text=Dế+Mèn+và+Dế+Choắt" alt="Hình minh họa Dế Mèn và Dế Choắt">
+            </div>
+            <div class="knowledge-item">
+                <h3>Ý nghĩa</h3>
+                <p>Khuyên con người sống khiêm tốn, biết suy nghĩ chín chắn trước khi hành động, tránh gây hậu quả đáng tiếc.</p>
+                <img src="https://via.placeholder.com/250x150?text=Bài+học+đường+đời" alt="Hình minh họa Bài học đường đời">
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="flip-cards-section">
+        <h2>2. Thẻ lật ôn tập</h2>
+        <div class="flip-cards-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Tác giả Tô Hoài</div>
+                    <div class="flip-card-back">Nhà văn hiện đại, tên thật Nguyễn Sen, nổi tiếng với tác phẩm về thiếu nhi và thiên nhiên.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Truyện đồng thoại</div>
+                    <div class="flip-card-back">Thể loại truyện viết cho thiếu nhi, nhân vật là loài vật được nhân hóa.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Nhân vật Dế Mèn</div>
+                    <div class="flip-card-back">Khỏe mạnh, cường tráng nhưng kiêu căng, xốc nổi và bồng bột.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Bài học đường đời</div>
+                    <div class="flip-card-back">Phải biết khiêm tốn, suy nghĩ kỹ trước khi hành động, không được kiêu ngạo.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Tác phẩm Dế mèn phiêu lưu ký</div>
+                    <div class="flip-card-back">Sáng tác năm 1941, là câu chuyện phiêu lưu của Dế Mèn, mang nhiều bài học về cuộc đời.</div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">Nhân vật Dế Choắt</div>
+                    <div class="flip-card-back">Chú dế ốm yếu, hiền lành nhưng lại là nạn nhân của sự kiêu căng của Dế Mèn.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div id="quiz-section">
+        <h2>3. Luyện tập</h2>
+        
+        <div id="student-info-container">
+            <h3>Thông tin học sinh</h3>
+            <form id="student-info-form">
+                <input type="text" id="student-name" placeholder="Họ và tên" required>
+                <input type="text" id="student-class" placeholder="Lớp" required>
+                <div class="button-group">
+                    <button type="submit">Bắt đầu làm bài</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="quiz-container" style="display: none;">
+            <form id="quiz-form"></form>
+            <div class="button-group">
+                <button type="button" id="submit-btn">Nộp bài</button>
+            </div>
+        </div>
+
+        <div id="results-container" style="display: none;">
+            <div class="button-group">
+                <button type="button" id="send-email-btn">Gửi email cho giáo viên</button>
+                <button type="button" id="try-again-btn">Làm lại</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Dữ liệu câu hỏi trắc nghiệm
+    const questions = [
+        {
+            question: "“Bài học đường đời đầu tiên” được trích từ tác phẩm nào?",
+            options: [
+                "Truyện Tây Bắc",
+                "Dế mèn phiêu lưu ký",
+                "O chuột",
+                "Lão Hạc"
+            ],
+            answer: "Dế mèn phiêu lưu ký",
+            explanation: "Đoạn trích nằm trong “Dế mèn phiêu lưu ký” của Tô Hoài."
+        },
+        {
+            question: "Tác giả Tô Hoài có phong cách sáng tác gì nổi bật?",
+            options: [
+                "Viết về chiến tranh",
+                "Viết về thiên nhiên và thiếu nhi",
+                "Viết về tiểu thuyết trinh thám",
+                "Viết về lịch sử"
+            ],
+            answer: "Viết về thiên nhiên và thiếu nhi",
+            explanation: "Tô Hoài nổi tiếng với tác phẩm về thiên nhiên và thiếu nhi."
+        },
+        {
+            question: "Tính cách nào của Dế Mèn dẫn đến cái chết của Dế Choắt?",
+            options: [
+                "Khiêm tốn",
+                "Kiêu căng, xốc nổi",
+                "Can đảm",
+                "Thông minh"
+            ],
+            answer: "Kiêu căng, xốc nổi",
+            explanation: "Dế Mèn kiêu căng, bốc đồng trêu chị Cốc khiến Dế Choắt bị hại."
+        },
+        {
+            question: "Thể loại của đoạn trích “Bài học đường đời đầu tiên” là gì?",
+            options: [
+                "Truyện ngắn",
+                "Truyện đồng thoại",
+                "Thơ",
+                "Kịch"
+            ],
+            answer: "Truyện đồng thoại",
+            explanation: "Tác phẩm thuộc thể loại truyện đồng thoại."
+        },
+        {
+            question: "Bài học chính của Dế Mèn là gì?",
+            options: [
+                "Phải gan dạ",
+                "Phải biết khiêm tốn và suy nghĩ trước khi hành động",
+                "Phải biết trả thù",
+                "Phải biết kết bạn"
+            ],
+            answer: "Phải biết khiêm tốn và suy nghĩ trước khi hành động",
+            explanation: "Dế Mèn rút ra bài học cần khiêm tốn, không bốc đồng."
+        }
+    ];
+
+    let studentInfo = {};
+    let shuffledQuestions = [];
+
+    // Lấy các phần tử DOM
+    const studentInfoForm = document.getElementById('student-info-form');
+    const studentInfoContainer = document.getElementById('student-info-container');
+    const quizContainer = document.getElementById('quiz-container');
+    const quizForm = document.getElementById('quiz-form');
+    const resultsContainer = document.getElementById('results-container');
+    const submitBtn = document.getElementById('submit-btn');
+    const sendEmailBtn = document.getElementById('send-email-btn');
+    const tryAgainBtn = document.getElementById('try-again-btn');
+    const emailAddress = 'nguyenthihuyen.c2minhthanh@pgdquangyen.edu.vn';
+
+    // Hàm xáo trộn mảng (Fisher-Yates shuffle)
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    // Xử lý sự kiện khi nộp form thông tin học sinh
+    studentInfoForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        studentInfo.name = document.getElementById('student-name').value;
+        studentInfo.class = document.getElementById('student-class').value;
+        
+        studentInfoContainer.style.display = 'none';
+        quizContainer.style.display = 'block';
+        startQuiz();
+    });
+
+    // Hàm bắt đầu làm bài trắc nghiệm
+    function startQuiz() {
+        // Xáo trộn thứ tự câu hỏi
+        shuffledQuestions = [...questions];
+        shuffleArray(shuffledQuestions);
+
+        quizForm.innerHTML = ''; // Xóa nội dung cũ
+        shuffledQuestions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-item';
+            questionDiv.innerHTML = `
+                <h3>Câu ${index + 1}: ${q.question}</h3>
+                <div class="options" id="options-${index}"></div>
+            `;
+            quizForm.appendChild(questionDiv);
+            
+            const optionsDiv = document.getElementById(`options-${index}`);
+            let shuffledOptions = [...q.options];
+            shuffleArray(shuffledOptions);
+
+            shuffledOptions.forEach(option => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="q${index}" value="${option}"> ${option}`;
+                optionsDiv.appendChild(label);
+            });
+        });
+    }
+
+    // Xử lý sự kiện khi nộp bài
+    submitBtn.addEventListener('click', checkAnswers);
+
+    function checkAnswers() {
+        let score = 0;
+        const quizItems = quizForm.querySelectorAll('.question-item');
+        
+        quizItems.forEach((item, index) => {
+            const selectedOption = quizForm.querySelector(`input[name="q${index}"]:checked`);
+            const correctAnswer = shuffledQuestions[index].answer;
+            const explanation = shuffledQuestions[index].explanation;
+            
+            // Highlight đáp án
+            const optionsLabels = item.querySelectorAll('label');
+            optionsLabels.forEach(label => {
+                if (label.textContent.trim() === correctAnswer) {
+                    label.classList.add('correct');
+                }
+                if (selectedOption && selectedOption.value === label.textContent.trim() && selectedOption.value !== correctAnswer) {
+                    label.classList.add('wrong');
+                }
+            });
+            
+            // Hiển thị giải thích
+            const explanationDiv = document.createElement('div');
+            explanationDiv.className = 'explanation';
+            explanationDiv.textContent = `Giải thích: ${explanation}`;
+            item.appendChild(explanationDiv);
+
+            // Tính điểm
+            if (selectedOption && selectedOption.value === correctAnswer) {
+                score++;
+            }
+        });
+        
+        // Ẩn nút "Nộp bài", hiện nút "Gửi email" và "Làm lại"
+        submitBtn.style.display = 'none';
+        
+        // Hiển thị kết quả cuối cùng
+        renderResults(score);
+    }
+
+    // Hiển thị kết quả
+    function renderResults(score) {
+        quizContainer.style.display = 'none';
+        resultsContainer.style.display = 'block';
+        
+        const scoreHTML = `
+            <p><strong>Họ và tên:</strong> ${studentInfo.name}</p>
+            <p><strong>Lớp:</strong> ${studentInfo.class}</p>
+            <p>Bạn đã đạt được <strong>${score}/5</strong> điểm.</p>
+        `;
+        
+        resultsContainer.insertAdjacentHTML('afterbegin', scoreHTML);
+    }
+    
+    // Gửi email
+    sendEmailBtn.addEventListener('click', sendEmail);
+
+    function sendEmail() {
+        const subject = `Kết quả ôn tập của học sinh ${studentInfo.name} - Lớp ${studentInfo.class}`;
+        const body = `Họ và tên: ${studentInfo.name}\nLớp: ${studentInfo.class}\nĐiểm số: ${resultsContainer.querySelector('strong').textContent.replace('điểm','')}\n`;
+        const mailtoLink = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoLink;
+        alert("Một cửa sổ soạn email sẽ hiện ra. Vui lòng bấm Gửi.");
+    }
+    
+    // Làm lại bài
+    tryAgainBtn.addEventListener('click', resetQuiz);
+
+    function resetQuiz() {
+        resultsContainer.style.display = 'none';
+        quizContainer.style.display = 'none';
+        studentInfoContainer.style.display = 'block';
+        quizForm.innerHTML = '';
+        submitBtn.style.display = 'block';
+        
+        const scoreDisplay = resultsContainer.querySelector('p');
+        if (scoreDisplay) scoreDisplay.remove();
+        
+        const studentNameInput = document.getElementById('student-name');
+        const studentClassInput = document.getElementById('student-class');
+        studentNameInput.value = '';
+        studentClassInput.value = '';
+    }
+
+</script>
+
+</body>
+</html>
